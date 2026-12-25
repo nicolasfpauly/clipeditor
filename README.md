@@ -6,7 +6,7 @@ Open a clip under the tape head with **Lift + scissors**. Or press the scissors 
 
 <br>
 
-<img src="images/edit.png" alt="Clip Editor with a blue playhead and green and white trim handles" width="640">
+<img src="images/edit.png" alt="Clip Editor with a blue playhead and blue and orange trim handles" width="640">
 
 <br>
 
@@ -29,7 +29,7 @@ Turn green to slide the selection, white to change speed and orange to adjust le
 
 Press **Shift + green** to save a clip. The scissors return you to the browser when you started in Library. Tape + scissors still opens the original TapeEdit tools.
 
-Screens captured from the host renderer with an example waveform.
+Both previews show the 0.1.5 waveform on the same example clip, rendered on the host. The download below is version 0.1.0.
 
 ## Install
 
