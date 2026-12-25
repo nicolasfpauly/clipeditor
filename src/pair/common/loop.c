@@ -25,7 +25,9 @@ static void lt_release(void){
  lt.wind=lt.blue=lt.acc=lt.positioned=lt.resume=0;
  braking=0;te.scrub=0;
 }
+static unsigned wave_session;
 static void lt_reset(void){
+ ++wave_session;
  lt_release();lt.grid=lt.zoom=0;lt.slide_length=0;
  braking=0;te_stop_key();
  te.last=0;te.s0=0;te.s1=te.a1;te.head=te.hfrac=0;te.gain_db2=0;

@@ -1,8 +1,8 @@
 # Clip Editor
 
-OP-1 original · Hundekraft 3.4 beta 25 · NFP 4.9.0 · 0.1.0
+OP-1 original · Hundekraft 3.4 beta 25 · 0.1.6
 
-Open a clip under the tape head with **Lift + scissors**. Or press the scissors on a file in [Library](https://github.com/nicolasfpauly/library). Press PLAY to listen and STOP to stop.
+Open a clip under the tape head with **Lift + scissors**. With a compatible [Library](https://github.com/nicolasfpauly/library) installed, you can also press the scissors on a file. Press PLAY to listen and STOP to stop.
 
 <br>
 
@@ -29,27 +29,35 @@ Turn green to slide the selection, white to change speed and orange to adjust le
 
 Press **Shift + green** to save a clip. The scissors return you to the browser when you started in Library. Tape + scissors still opens the original TapeEdit tools.
 
-Both previews show the 0.1.5 waveform on the same example clip, rendered on the host. The download below is version 0.1.0.
+Both previews use the same example clip in the host renderer.
 
-## Install
+## Install one build
 
-[clipeditor.knl](dist/clipeditor.knl)
+**Standard Hundekraft 3.4 beta 25** · [Download clipeditor.knl](dist/clipeditor.knl)
 
-Requires NFP 4.9.0. For file browsing and recording, install Library alongside Clip Editor. Disable the original TapeEdit module if it is active and keep its file for rollback. To try this build on its own, start from Tape with Lift + scissors.
+Use this build for standalone editing from Tape. It needs no NFP firmware, FX Presets or Library. The browser is optional and connects through the HK plugin link API when a compatible Library is present. Check the firmware requirements of Library separately.
 
-These are experimental builds for the original OP-1. Keep a copy of your previous plugin before replacing it. In [Qennel](https://github.com/nicolasfpauly/Qennel), apply the selected file or files, restart and check that each one is loaded. Compatibility with unmodified Hundekraft is unverified.
+**NFP 4.9.0 only** · [Download the NFP build](dist/nfp/clipeditor.knl)
+
+This variant retains the NFP bank busy check and registers the editor with the NFP disk coordinator when Library is absent. Use it on NFP to keep those safeguards.
+
+Both files have the same plugin ID. Install only the one matching your firmware. Back up your existing plugin and disable the original TapeEdit module if active, since it shares the shortcuts. Apply the file in [Qennel](https://github.com/nicolasfpauly/Qennel), restart and check the plugin loaded. Stop Tape over a clip and press **Lift + scissors**.
+
+These experimental builds have been checked against the SDK export tables and tested in a host simulator. Hardware testing is pending.
 
 ## Build
 
-Use the matching SDK and Blackfin toolchain. The source in `src/` is an overlay. The script works on a temporary copy and writes the binaries to `dist/`.
+Point KENNEL at the matching firmware source tree and TC at the Blackfin toolchain. The standard SDK used here is Hundekraft 3.4 beta 25, kennel commit `bce52817fa71fda9b7a7a7dc8a3498fcf58d7f47`. The build uses a temporary SDK copy and checks the plugin imports before installing the output.
 
 ```sh
-export KENNEL=/path/to/ext/kennel
+export KENNEL=/path/to/standard/ext/kennel
 export TC=/path/to/blackfin-toolchain
 export PYTHON=python3.14
 ./build.sh
-shasum -a 256 -c SHA256SUMS
+grep '  dist/clipeditor.knl$' SHA256SUMS | shasum -a 256 -c -
 ```
+
+For the optional variant, use the NFP 4.9.0 SDK and run `./build.sh nfp`. The standard SDK alone cannot build this variant. Run `shasum -a 256 -c SHA256SUMS` to verify both distributed files.
 
 ## Credits
 

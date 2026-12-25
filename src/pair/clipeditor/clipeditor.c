@@ -9,7 +9,7 @@ static int ensure_audio(void){
 static int local_busy(void){
  return te.t>=0||edit_phase||direct_edit||lift_pending||lift_chord||req||lib.job||lib.cmd||lib_save_pending||lib.dropping||te_retiring;
 }
-#ifndef OP1_HOST
+#if defined(CLIPEDITOR_NFP) && !defined(OP1_HOST)
 static void no_disk(int in,const kn_fat_dev_t *d){(void)in;(void)d;}
 #endif
 static void edit_cleanup(void)
@@ -278,7 +278,7 @@ static void lib_service(void){
 static int input(const op1_input *in)
 {
 
-#ifndef OP1_HOST
+#if defined(CLIPEDITOR_NFP) && !defined(OP1_HOST)
  if(kn_bank_busy())return 0;
 #endif
  if(in->type==OP1_IN_KEY&&in->code==KEY_SHIFT)shift_held=in->pressed;
@@ -440,7 +440,7 @@ static void event(int id, int32_t arg)
  if(id==OP1_EV_REGISTER){published=op1_link_publish("clipeditor.ui",1,&api,sizeof api)==0;return;}
  if(id==OP1_EV_BOOT_DONE){
    bind_pair();
-#ifndef OP1_HOST
+#if defined(CLIPEDITOR_NFP) && !defined(OP1_HOST)
    if(!library)kn_nfp_register(0,no_disk,local_busy);
 #endif
  }
