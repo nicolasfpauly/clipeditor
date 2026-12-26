@@ -2,7 +2,7 @@
 
 OP-1 original · Hundekraft 3.4 beta 25 · 0.1.6
 
-Open a clip under the tape head with **Lift + scissors**. With a compatible [Library](https://github.com/nicolasfpauly/library) installed, you can also press the scissors on a file. Press PLAY to listen and STOP to stop.
+Open a clip under the tape head with **Lift + scissors**. With a compatible [Library](https://github.com/nicolasfpauly/library.knl) installed, you can also press the scissors on a file. Press PLAY to listen and STOP to stop.
 
 <br>
 
